@@ -181,10 +181,14 @@
   }
   body {
     @apply bg-background text-foreground;
+    position: relative;
     background-image:
-      radial-gradient(60rem 40rem at 10% -10%, oklch(0.55 0.22 25 / 18%), transparent 60%),
-      radial-gradient(50rem 40rem at 100% 10%, oklch(0.6 0.2 300 / 16%), transparent 60%),
-      radial-gradient(50rem 40rem at 50% 120%, oklch(0.6 0.18 200 / 16%), transparent 60%);
+      radial-gradient(60rem 40rem at 10% -10%, oklch(0.55 0.22 25 / 16%), transparent 60%),
+      radial-gradient(50rem 40rem at 100% 10%, oklch(0.6 0.2 300 / 14%), transparent 60%),
+      radial-gradient(50rem 40rem at 50% 120%, oklch(0.6 0.18 200 / 14%), transparent 60%),
+      url("/bg-texture.png");
+    background-size: cover;
+    background-position: center;
     background-attachment: fixed;
   }
 }
@@ -198,26 +202,78 @@
   }
 
   .clay-button {
-    background: linear-gradient(180deg, var(--clay-top), var(--clay-bottom));
+    position: relative;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, oklch(1 0 0 / 6%), transparent 40%),
+      linear-gradient(180deg, var(--clay-top), var(--clay-bottom));
     box-shadow:
       0 10px 24px -10px oklch(0 0 0 / 60%),
-      inset 0 2px 1px oklch(1 0 0 / 14%),
-      inset 0 -3px 6px oklch(0 0 0 / 35%);
+      inset 0 1px 0 oklch(1 0 0 / 18%),
+      inset 0 -3px 6px oklch(0 0 0 / 40%);
     transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  }
+  /* moving metallic shine */
+  .clay-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      oklch(1 0 0 / 22%),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.5s ease;
+  }
+  .clay-button:hover::after {
+    left: 130%;
   }
   .clay-button:hover {
     transform: translateY(-3px);
-    filter: brightness(1.08);
+    filter: brightness(1.1);
     box-shadow:
-      0 18px 34px -12px oklch(0 0 0 / 65%),
-      inset 0 2px 1px oklch(1 0 0 / 18%),
-      inset 0 -3px 6px oklch(0 0 0 / 35%);
+      0 18px 34px -12px oklch(0 0 0 / 70%),
+      inset 0 1px 0 oklch(1 0 0 / 22%),
+      inset 0 -3px 6px oklch(0 0 0 / 40%);
   }
   .clay-button:active {
     transform: translateY(0);
     box-shadow:
       0 6px 14px -8px oklch(0 0 0 / 60%),
       inset 0 3px 8px oklch(0 0 0 / 45%);
+  }
+
+  /* Slow float animation for hero */
+  @keyframes rbh-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+  .float-slow {
+    animation: rbh-float 6s ease-in-out infinite;
+  }
+
+  /* Fade square image edges into the background */
+  .fade-edges {
+    -webkit-mask-image: radial-gradient(circle at center, #000 52%, transparent 74%);
+    mask-image: radial-gradient(circle at center, #000 52%, transparent 74%);
+  }
+
+  /* Metallic sheen text for premium heading */
+  .metal-text {
+    background: linear-gradient(
+      180deg,
+      oklch(0.98 0.01 275),
+      oklch(0.75 0.02 275) 55%,
+      oklch(0.9 0.01 275)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .rainbow-text {

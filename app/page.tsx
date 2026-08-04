@@ -1,25 +1,45 @@
+import Image from 'next/image'
 import { LinkButton, SectionLabel } from '@/components/link-button'
 
-// Replace this with your actual Google Drive catalogue link.
-const CATALOGUE_URL = '#'
+// Google Drive catalogue link.
+const CATALOGUE_URL =
+  'https://drive.google.com/file/d/147af_MGYbzXurg0u4TN0uHfJ6wI5fLdb/view?usp=drivesdk'
 
 export default function Page() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col items-center px-5 py-10">
-      {/* Brand header */}
-      <header className="flex w-full flex-col items-center text-center">
-        <div className="rainbow-border glass-card flex h-24 w-24 items-center justify-center rounded-[1.75rem] text-4xl">
-          <span aria-hidden="true">🌈</span>
+      {/* Premium 3D hardware hero */}
+      <div className="relative flex w-full flex-col items-center text-center">
+        <div className="relative h-52 w-52 sm:h-60 sm:w-60">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full blur-2xl"
+            style={{
+              background:
+                'radial-gradient(circle, oklch(0.6 0.2 300 / 35%), transparent 65%)',
+            }}
+          />
+          <Image
+            src="/hero-hardware.png"
+            alt="Premium 3D render of Rainbow Hardware fittings: chrome door handle, brass hinge, and cabinet knobs"
+            fill
+            priority
+            sizes="240px"
+            className="fade-edges float-slow object-cover drop-shadow-2xl"
+          />
         </div>
-        <h1 className="mt-6 text-balance text-3xl font-bold tracking-tight sm:text-4xl">
+
+        <h1 className="mt-4 text-balance text-3xl font-bold tracking-tight sm:text-4xl">
           <span className="rainbow-text">RAINBOW HARDWARE</span>
         </h1>
-        <p className="mt-2 text-pretty text-sm text-muted-foreground">
-          Your Partner of Quality Homes
-          <span className="mx-2 text-foreground/30">|</span>
-          <span className="font-medium text-foreground/80">RBH 2026</span>
+        <p className="mt-2 inline-flex items-center gap-2 text-pretty text-sm text-muted-foreground">
+          <span className="metal-text font-medium">Your Partner of Quality Homes</span>
         </p>
-      </header>
+        <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-foreground/80 backdrop-blur">
+          <span aria-hidden="true">✦</span>
+          Premium Hardware · RBH 2026
+        </div>
+      </div>
 
       {/* Links */}
       <nav aria-label="Rainbow Hardware links" className="mt-8 w-full">
